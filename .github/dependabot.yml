@@ -1,6 +1,6 @@
 # Weekly dependency updates, grouped so each ecosystem opens one pull
-# request a week. Security updates still arrive as soon as they are
-# published.
+# request a week for minor and patch updates and one for majors. Security
+# updates still arrive as soon as they are published.
 version: 2
 updates:
   - package-ecosystem: npm
@@ -9,10 +9,17 @@ updates:
       interval: weekly
       day: monday
     open-pull-requests-limit: 5
+    ignore:
+      # The sample runs on Node 22; @types/node follows that line.
+      - dependency-name: "@types/node"
+        versions: [">=23"]
     groups:
       npm:
         patterns: ["*"]
         update-types: [minor, patch]
+      npm-major:
+        patterns: ["*"]
+        update-types: [major]
   - package-ecosystem: github-actions
     directory: /
     schedule:
@@ -23,3 +30,6 @@ updates:
       github_actions:
         patterns: ["*"]
         update-types: [minor, patch]
+      github_actions-major:
+        patterns: ["*"]
+        update-types: [major]
